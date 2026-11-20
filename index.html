@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Machine Elements Lab</title>
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <aside>
+      <a class="brand">⚙ Machine <i>Elements Lab</i>
+      </a>
+      <p>WORKSPACES</p>
+      <button data-simulation="gears" class="active">01　 Gears</button>
+      <button data-simulation="belt">02　 Belts</button>
+      <button data-simulation="supports">03　 Shaft supports</button>
+      <div class="foot">MECHANICAL SYSTEMS<br>LEARN BY SIMULATING</div>
+    </aside>
+    <main>
+      <header>
+        <span id="active">Gear simulation</span>
+        <span>● LIVE · <b id="clock">0.00 s</b>
+        </span>
+      </header>
+      <section class="title">
+        <div>
+          <small>MACHINE ELEMENTS / ROTATING SYSTEMS</small>
+          <h1>Machine elements <i>studio</i>
+          </h1>
+          <p>Study gears, belts, and shaft supports with live calculations.</p>
+        </div>
+        <label>MECHANICAL DESIGN<br>
+          <small>LIVE SIMULATION</small>
+        </label>
+      </section>
+      <nav>
+        <button data-simulation="gears" class="active">01　 Gear transmission <small>INVOLUTE PAIR / MESH</small>
+        </button>
+        <button data-simulation="belt">02　 Belt transmission <small>PULLEYS / BELT SPEED / POWER</small>
+        </button>
+        <button data-simulation="supports">03　 Shaft supports <small>BEARINGS / REACTIONS / BENDING</small></button>
+      </nav>
+      <section class="layout">
+        <section class="panel controls">
+          <small>CONFIGURATION</small>
+          <h2 id="config-title">Gear pair setup</h2>
+          <div id="gear-fields">
+            <label>Module m · mm<input id="module" type="number" value="2" min=".25" max="20" step=".25">
+            </label>
+            <div class="row">
+              <label>Pinion teeth z₁<input id="z1" type="number" value="20" min="8" max="120">
+              </label>
+              <label>Gear teeth z₂<input id="z2" type="number" value="40" min="8" max="160">
+              </label>
+            </div>
+            <label>Pressure angle α<select id="alpha">
+                <option value="20">20° · standard</option>
+                <option value="25">25°</option>
+                <option value="14.5">14.5°</option>
+              </select>
+            </label>
+          </div>
+          <div id="belt-fields" hidden>
+            <div class="row">
+              <label>Driver diameter D₁ · mm<input id="d1" type="number" value="80" min="20" max="1000">
+              </label>
+              <label>Driven diameter D₂ · mm<input id="d2" type="number" value="160" min="20" max="1000">
+              </label>
+            </div>
+            <label>Center distance C · mm<input id="belt-center" type="number" value="350" min="50" max="3000">
+            </label>
+          </div>
+          <div id="support-fields" hidden>
+            <div class="row">
+              <label>Support span L · mm<input id="shaft-span" type="number" value="600" min="100" max="3000"></label>
+              <label>Load position x · mm<input id="load-position" type="number" value="300" min="10" max="2990"></label>
+            </div>
+            <div class="row">
+              <label>Transverse load F · N<input id="shaft-load" type="number" value="1000" min="1" max="100000"></label>
+              <label>Shaft diameter d · mm<input id="shaft-diameter" type="number" value="30" min="5" max="200"></label>
+            </div>
+            <div class="row">
+              <label>Elastic modulus E · GPa<input id="elastic-modulus" type="number" value="200" min="1" max="500"></label>
+              <label>Yield strength Sy · MPa<input id="yield-strength" type="number" value="250" min="10" max="2000"></label>
+            </div>
+          </div>
+          <div class="equation"><small id="equation-label">CENTER DISTANCE</small>
+            <b id="equation">a = m(z₁ + z₂) / 2</b>
+          </div>
+          <div id="transmission-fields"><h3 id="drive-label">GEAR CONDITIONS</h3>
+            <div class="row">
+              <label>Input speed · rpm<input id="rpm" type="number" value="10" min="0" max="20000">
+              </label>
+              <label>Input torque · N·m<input id="torque" type="number" value="10" min="0" max="10000">
+              </label>
+            </div>
+            <label>Efficiency · %<input id="eff" type="number" value="97" min="1" max="100">
+            </label>
+            <div class="row">
+              <label>Run time · s<input id="duration" type="number" value="12" min="1" max="120">
+              </label>
+              <label>Animation speed · ×<input id="scale" type="number" value="1" min=".1" max="5" step=".1">
+              </label>
+            </div>
+          </div><button id="restart" class="run">↺　 Restart simulation <span>LIVE</span>
+          </button>
+          <div id="message">
+          </div>
+        </section>
+        <section class="results">
+          <section class="panel visual">
+            <small id="kind">GEAR MESH</small>
+            <h2 id="visual-title">External spur gears</h2>
+            <div class="canvas">
+              <canvas id="gears">
+              </canvas>
+              <label id="mesh">● GEAR MESH ACTIVE</label>
+            </div>
+            <div class="spec">
+              <div>
+                <small id="center-label">CENTER DISTANCE</small>
+                <b id="center">60.00 mm</b>
+              </div>
+              <div>
+                <small id="ratio-label">GEAR RATIO</small>
+                <b id="ratio">2 : 1</b>
+              </div>
+              <div>
+                <small id="spec-label">CONTACT RATIO</small>
+                <b id="spec-value">—</b>
+              </div>
+            </div>
+          </section>
+          <section class="panel perf">
+            <small>OUTPUT SHAFT</small>
+            <h2 id="results-title">Transmission results</h2>
+            <div id="transmission-results"><div class="metrics">
+                <article>
+                  <small>OUTPUT SPEED</small>
+                  <b id="orpm">600</b>
+                  <em>rpm</em>
+                </article>
+                <article>
+                  <small>OUTPUT TORQUE</small>
+                  <b id="otq">19.40</b>
+                  <em>N·m</em>
+                </article>
+                <article>
+                  <small>OUTPUT POWER</small>
+                  <b id="op">1.22</b>
+                  <em>kW</em>
+                </article>
+                <article>
+                  <small>POWER LOSS</small>
+                  <b id="loss">0.04</b>
+                  <em>kW</em>
+                </article>
+              </div></div>
+            <div id="support-results" hidden>
+              <div class="metrics">
+                <article><small>LEFT REACTION Rₐ</small><b id="support-ra">500</b><em>N</em></article>
+                <article><small>RIGHT REACTION Rᵦ</small><b id="support-rb">500</b><em>N</em></article>
+                <article><small>BENDING STRESS</small><b id="support-stress">5.66</b><em>MPa</em></article>
+                <article><small>LOAD DEFLECTION</small><b id="support-deflection">0.57</b><em>mm</em></article>
+                <article><small>SAFETY FACTOR</small><b id="support-safety">44.2</b><em>Sy / σ</em></article>
+                <article><small>SECTION INERTIA</small><b id="support-inertia">39,761</b><em>mm⁴</em></article>
+              </div>
+            </div><p id="chart-title">SHAFT SPEED PROFILE · rpm</p>
+            <div class="chart">
+              <canvas id="plot">
+              </canvas>
+            </div>
+            <div class="legend">━ Input n₁　 <b>━ Output n₂</b>
+            </div>
+          </section>
+          <footer>● ENGINE <b>RUNNING</b>
+            <span>MODEL · <b id="mstatus">m = 2 mm</b>
+            </span>
+          </footer>
+        </section>
+      </section>
+      <div class="bottom">MACHINE ELEMENTS LAB　·　LEARN BY SIMULATING <span>GEARS / BELTS / SHAFT SUPPORTS</span>
+      </div>
+    </main>
+    <script src="js/file.js">
+    </script>
+    <script type="module" src="js/app.js?v=20261120">
+    </script>
+  </body>
+</html>
+
+
+
+
+
+
+
+
+
