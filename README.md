@@ -1,7 +1,7 @@
 # Machine Elements Lab
 
-Machine Elements Lab is a browser-based machine elements simulator built with plain HTML, CSS, and JavaScript modules.
-
+Machine Elements Lab is a browser-based machine elements simulator built with plain HTML, CSS, and JavaScript modules.  
+▶️ [LAUNCH SIMULATOR](https://gkeiel.github.io/machine_elements_lab/)  
 
 ## Features
 
